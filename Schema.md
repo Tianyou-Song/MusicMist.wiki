@@ -19,11 +19,22 @@
 |---------------|-----------|----------------------|
 | `id`          | integer   | not null, primary key|
 | `title`       | string    | not null, indexed    |
-| `artist_id`   | integer   | indexed, foreign key |
 | `release_date | datetime  |                      |
 | `album_id`    | integer   | indexed, foreign key |
 | `created_at`  | datetime  | not null             |
 | `updated_at`  | datetime  | not null             |
+
+
+## albums 
+
+| column name    | data type | details               |
+|----------------|-----------|-----------------------|
+| `id`           | integer   | not null, primary key |
+| `title`        | string    | not null, indexed     |
+| `release_date` | datetime  | not null, indexed     |
+| `created_at`   | datetime  | not null              |
+| `updated_at`   | datetime  | not null              |
+
 
 ## artists 
 
@@ -35,15 +46,18 @@
 | `created_at` | datetime  | not null              |
 | `updated_at` | datetime  | not null              |
 
-## albums 
 
-| column name    | data type | details               |
-|----------------|-----------|-----------------------|
-| `id`           | integer   | not null, primary key |
-| `title`        | string    | not null, indexed     |
-| `release_date` | datetime  | not null, indexed     |
-| `created_at`   | datetime  | not null              |
-| `updated_at`   | datetime  | not null              |
+## contributions 
+
+| column name  | data type | details                        |
+|--------------|-----------|--------------------------------|
+| `id`         | integer   | not null, primary key          |
+| `artist_id`  | integer   | not null, indexed, foreign key |
+| `song_id`    | integer   | not null, indexed, foreign key |
+| `created_at` | datetime  | not null                       |
+| `updated_at` | datetime  | not null                       |
+
+* index on `[artist_id, song_id], unique: true`
 
 
 ## comments 
