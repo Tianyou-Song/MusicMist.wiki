@@ -15,14 +15,14 @@
 
 ## songs 
 
-| column name   | data type | details              |
-|---------------|-----------|----------------------|
-| `id`          | integer   | not null, primary key|
-| `title`       | string    | not null, indexed    |
-| `release_date | datetime  |                      |
-| `album_id`    | integer   | indexed, foreign key |
-| `created_at`  | datetime  | not null             |
-| `updated_at`  | datetime  | not null             |
+| column name    | data type | details              |
+|----------------|-----------|----------------------|
+| `id`           | integer   | not null, primary key|
+| `title`        | string    | not null, indexed    |
+| `release_date` | datetime  |                      |
+| `album_id`     | integer   | indexed, foreign key |
+| `created_at`   | datetime  | not null             |
+| `updated_at`   | datetime  | not null             |
 
 
 ## albums 
