@@ -2,7 +2,7 @@
 
 ## users 
 
-| column name       | data type | details                   | 
+| column name       | data type | details                   |
 |-------------------|-----------|---------------------------|
 | `id`              | integer   | not null, primary key     |
 | `username`        | string    | not null, indexed, unique |
@@ -15,10 +15,23 @@
 
 ## songs 
 
-| column name  | data type | details              | 
+| column name  | data type | details              |
 |--------------|-----------|----------------------|
 | `id`         | integer   | not null, primary key|
 | `title`      | string    | not null, indexed    |
-| `artist_id`  | integer   | indexed, foreign key |  
+| `artist_id`  | integer   | indexed, foreign key |
 | `created_at` | datetime  | not null             |
 | `updated_at` | datetime  | not null             |
+
+
+## comments 
+
+| column name    | data type | details                        |
+|----------------|-----------|--------------------------------|
+| `id`           | integer   | not null, primary key          |
+| `song_id`      | integer   | not null, foreign key, indexed |
+| `commentor_id` | integer   | not null, foreign key, indexed |
+| `parent_id`    | integer   |                                |
+| `body`         | string    | not null                       |
+| `created_at`   | datetime  | not null                       |
+| `updated_at`   | datetime  | not null                       |
