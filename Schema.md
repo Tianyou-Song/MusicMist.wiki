@@ -32,6 +32,6 @@
 | `song_id`      | integer   | not null, foreign key, indexed |
 | `commentor_id` | integer   | not null, foreign key, indexed |
 | `parent_id`    | integer   |                                |
-| `body`         | string    | not null                       |
+| `body`         | text      | not null                       |
 | `created_at`   | datetime  | not null                       |
 | `updated_at`   | datetime  | not null                       |
