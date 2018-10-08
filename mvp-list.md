@@ -20,7 +20,7 @@ MusicMist, a SoundCloud clone, is an application that allow users to upload and 
   * Show sliding progress bar
   * Play continuously across pages
 
-### 5. Comments (10/17/2018, 2 days) 
+### 5. Comments (10/17/2018, 1.5 days) 
   * Logged in users can leave comments on songs
   * Logged in users can leave comments on other comments 1 level deep
   * Users can view a list of comments for a song
@@ -30,3 +30,5 @@ MusicMist, a SoundCloud clone, is an application that allow users to upload and 
 ### 6. User pages (10/18/2018, 1 day) 
   * Display public information of particular user.
   * Display a list of songs that user uploaded.
+
+### 7. Production README (10/18/2018, 0.5 day)
