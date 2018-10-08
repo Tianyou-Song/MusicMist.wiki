@@ -37,3 +37,7 @@
   * ArtistForm
 * /artists/:artistId/edit 
   * ArtistForm
+
+## footer 
+* /player 
+  * MusicPlayer
