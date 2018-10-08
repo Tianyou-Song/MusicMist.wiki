@@ -2,8 +2,8 @@ Welcome to the MusicMist wiki!
 
 # MusicMist Design Documents 
 [MusicMist Live]()
-* [MVP list](mvp list)
+* [MVP list](mvp_list)
 * [Schema](schema)
 * [Sample State](sample_state)
-* [Frontend routes and components](frontend routes)
-* [Backend routes](backend routes)
+* [Frontend routes and components](frontend_routes)
+* [Backend routes](backend_routes)
