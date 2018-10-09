@@ -38,13 +38,14 @@ has_many :comments,
 |----------------|-----------|-----------------------|
 | `id`           | integer   | not null, primary key |
 | `title`        | string    | not null, indexed     |
-| `release_date` | datetime  |                       |
+| `release_date` | datetime  | indexed               |
 | `album_id`     | integer   | indexed, foreign key  |
 | `uploader_id`  | integer   | indexed, foreign key  |
 | `created_at`   | datetime  | not null              |
 | `updated_at`   | datetime  | not null              |
 
 * index on `title`
+* index on `release_date`
 * index on `album_id`
 * index on `uploader_id`
 
