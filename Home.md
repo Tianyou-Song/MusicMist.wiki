@@ -1,7 +1,7 @@
 Welcome to the MusicMist wiki!
 
 # MusicMist Design Documents 
-[MusicMist Live]()
+[MusicMist Live](https://music-mist.herokuapp.com/)
 * [MVP list](mvp%20list)
 * [Schema](schema)
 * [Sample State](sample%20state)
