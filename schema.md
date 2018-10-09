@@ -63,6 +63,10 @@ has_many :comments,
   foreign_key: :song_id,
   class_name: "Comment"
 
+has_many: contributions,
+  foreigh_key: :song_id,
+  class_name: "Contribution" 
+
 has_many :artists,
   through: :contributions,
   source: :artists
@@ -92,6 +96,10 @@ belogns_to :creator,
 has_many :songs,
   foreign_key: :album_id,
   class_name: "Song"
+
+has_many :artists,
+  through: :songs,
+  source: :artists
 ```
 
 
@@ -112,6 +120,10 @@ has_many :songs,
 belogns_to :creator,
   foreign_key:  :creator_id,
   class_name: "User" 
+
+has_many :contributions,
+  foreign_key: :artist_id,
+  class_name: "Contribution"
 
 has_many :songs,
   through: :contributions,
