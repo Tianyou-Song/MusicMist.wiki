@@ -12,28 +12,75 @@
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  |
 
+* index on `username, unique: true`
+* index on `email, unique: true`
+* index on `session_token, unique: true`
+
+```ruby
+has_many :songs,
+  foreign_key:  :uploader_id,
+  class_name: "Song" 
+
+has_many :albums,
+  foreign_key:  :uploader_id,
+  class_name: "Album" 
+
+has_many :comments,
+  foreign_key: :commentor_id,
+  class_name: "Comment"
+```
+  
+
 
 ## songs 
 
-| column name    | data type | details              |
-|----------------|-----------|----------------------|
-| `id`           | integer   | not null, primary key|
-| `title`        | string    | not null, indexed    |
-| `release_date` | datetime  |                      |
-| `album_id`     | integer   | indexed, foreign key |
-| `created_at`   | datetime  | not null             |
-| `updated_at`   | datetime  | not null             |
+| column name    | data type | details                       |
+|----------------|-----------|-------------------------------|
+| `id`           | integer   | not null, primary key         |
+| `title`        | string    | not null, indexed             |
+| `release_date` | datetime  |                               |
+| `album_id`     | integer   | indexed, indexed, foreign key |
+| `uploader_id`  | integer   | indexed, indexed, foreign key |
+| `created_at`   | datetime  | not null                      |
+| `updated_at`   | datetime  | not null                      |
+
+* 
+
+```ruby
+belogns_to :uploader,
+  foreign_key:  :uploader_id,
+  class_name: "User" 
+
+belogns_to :album,
+  foreign_key: :album_id,
+  class_name: "Album"
+
+has_many :comments,
+  foreign_key: :song_id,
+  class_name: "Comment"
+```
 
 
 ## albums 
 
-| column name    | data type | details               |
-|----------------|-----------|-----------------------|
-| `id`           | integer   | not null, primary key |
-| `title`        | string    | not null, indexed     |
-| `release_date` | datetime  | not null, indexed     |
-| `created_at`   | datetime  | not null              |
-| `updated_at`   | datetime  | not null              |
+| column name    | data type | details                        |
+|----------------|-----------|--------------------------------|
+| `id`           | integer   | not null, primary key          |
+| `title`        | string    | not null, indexed              |
+| `release_date` | datetime  | not null, indexed              |
+| `creator_id`   | integer   | not null, indexed, foreign key |
+| `created_at`   | datetime  | not null                       |
+| `updated_at`   | datetime  | not null                       |
+
+```ruby
+belogns_to :creator,
+  foreign_key:  :creator_id,
+  class_name: "User" 
+
+belogns_to :songs,
+  foreign_key: :album_id,
+  class_name: "Song"
+```
 
 
 ## artists 
@@ -65,9 +112,9 @@
 | column name    | data type | details                        |
 |----------------|-----------|--------------------------------|
 | `id`           | integer   | not null, primary key          |
-| `song_id`      | integer   | not null, foreign key, indexed |
-| `commentor_id` | integer   | not null, foreign key, indexed |
-| `parent_id`    | integer   | foreign key, indexed           |
+| `song_id`      | integer   | not null, indexed, foreign key |
+| `commentor_id` | integer   | not null, indexed, foreign key |
+| `parent_id`    | integer   | indexed, foreign key           |
 | `body`         | text      | not null                       |
 | `created_at`   | datetime  | not null                       |
 | `updated_at`   | datetime  | not null                       |
