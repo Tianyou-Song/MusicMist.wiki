@@ -26,7 +26,7 @@ has_many :albums,
   class_name: "Album" 
 
 has_many :comments,
-  foreign_key: :commentor_id,
+  foreign_key: :commenter_id,
   class_name: "Comment"
 ```
   
@@ -162,7 +162,7 @@ belogns_to :song,
 |----------------|-----------|--------------------------------|
 | `id`           | integer   | not null, primary key          |
 | `song_id`      | integer   | not null, indexed, foreign key |
-| `commentor_id` | integer   | not null, indexed, foreign key |
+| `commenter_id` | integer   | not null, indexed, foreign key |
 | `parent_id`    | integer   | indexed, foreign key           |
 | `body`         | text      | not null                       |
 | `created_at`   | datetime  | not null                       |
@@ -176,6 +176,10 @@ belogns_to :song,
 belogns_to :song,
   foreign_key:  :song_id,
   class_name: "Song" 
+
+belogns_to :commenter,
+  foreigh_key: :commenter_id,
+  class_name: "User"
 
 belogns_to :comment,
   foreign_key: :parent_id,
