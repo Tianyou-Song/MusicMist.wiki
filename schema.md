@@ -63,7 +63,7 @@ has_many :comments,
   foreign_key: :song_id,
   class_name: "Comment"
 
-has_many: contributions,
+has_many :contributions,
   foreigh_key: :song_id,
   class_name: "Contribution" 
 
