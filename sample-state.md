@@ -20,13 +20,15 @@
         title: "4'33",
         release_date: 1952,
         album_id: null,
+        uploader_id: 1,
         artists: [ 1 ]
       },
       2: {
         id: 2,
         title: "Ride of the Valkyries",
         release_date: 13 August 1876,
-        album_id: 1
+        album_id: 1,
+        uploader_id: 2,
         artists: [ 2 ]
       }
     },
@@ -34,20 +36,21 @@
       1: {
         id: 1,
         title: "Der Ring des Nibelungen",
-        release_date: 13 August 1876
+        release_date: 13 August 1876,
+        creator_id: 2
       }
     },
     artists: {
       1: {
         id: 1,
-        first_name: "John",
-        last_name: "Cage",
+        name: "John Cage",
+        creator_id: 1,
         songs: [ 1 ]
       },
       2: {
         id: 2,
-        first_name: "Richard",
-        last_name: "Wagner",
+        name: "Richard Wagner",
+        creator_id: 2,
         songs: [ 2 ]
       }
     },
