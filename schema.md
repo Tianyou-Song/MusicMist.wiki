@@ -34,17 +34,20 @@ has_many :comments,
 
 ## songs 
 
-| column name    | data type | details                       |
-|----------------|-----------|-------------------------------|
-| `id`           | integer   | not null, primary key         |
-| `title`        | string    | not null, indexed             |
-| `release_date` | datetime  |                               |
-| `album_id`     | integer   | indexed, indexed, foreign key |
-| `uploader_id`  | integer   | indexed, indexed, foreign key |
-| `created_at`   | datetime  | not null                      |
-| `updated_at`   | datetime  | not null                      |
+| column name    | data type | details               |
+|----------------|-----------|-----------------------|
+| `id`           | integer   | not null, primary key |
+| `title`        | string    | not null, indexed     |
+| `release_date` | datetime  |                       |
+| `album_id`     | integer   | indexed, foreign key  |
+| `uploader_id`  | integer   | indexed, foreign key  |
+| `created_at`   | datetime  | not null              |
+| `updated_at`   | datetime  | not null              |
 
-* 
+* index on `title`
+* index on `album_id`
+* index on `uploader_id`
+
 
 ```ruby
 belogns_to :uploader,
@@ -58,6 +61,10 @@ belogns_to :album,
 has_many :comments,
   foreign_key: :song_id,
   class_name: "Comment"
+
+has_many :artists,
+  through: :contributions,
+  source: :artists
 ```
 
 
@@ -72,12 +79,16 @@ has_many :comments,
 | `created_at`   | datetime  | not null                       |
 | `updated_at`   | datetime  | not null                       |
 
+* index on `title`
+* index on `release_date`
+* index on `creator_id` 
+
 ```ruby
 belogns_to :creator,
   foreign_key:  :creator_id,
   class_name: "User" 
 
-belogns_to :songs,
+has_many :songs,
   foreign_key: :album_id,
   class_name: "Song"
 ```
@@ -92,6 +103,17 @@ belogns_to :songs,
 | `creator_id` | integer   | not null, indexed, foreign key |
 | `created_at` | datetime  | not null                       |
 | `updated_at` | datetime  | not null                       |
+
+```ruby
+belogns_to :creator,
+  foreign_key:  :creator_id,
+  class_name: "User" 
+
+has_many :songs,
+  foreign_key: :album_id,
+  class_name: "Song"
+```
+
 
 
 ## contributions 
