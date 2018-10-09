@@ -104,14 +104,17 @@ has_many :songs,
 | `created_at` | datetime  | not null                       |
 | `updated_at` | datetime  | not null                       |
 
+* index on `name`
+* index on `creator_id`
+
 ```ruby
 belogns_to :creator,
   foreign_key:  :creator_id,
   class_name: "User" 
 
 has_many :songs,
-  foreign_key: :album_id,
-  class_name: "Song"
+  through: :contributions,
+  source: :songs
 ```
 
 
@@ -127,6 +130,17 @@ has_many :songs,
 | `updated_at` | datetime  | not null                       |
 
 * index on `[artist_id, song_id], unique: true`
+* index on `song_id`
+
+```ruby
+has_many :artists,
+  foreign_key:  :artist_id,
+  class_name: "Artist" 
+
+has_many :songs,
+  foreign_key: :song_id,
+  class_name: "Song"
+```
 
 
 ## comments 
