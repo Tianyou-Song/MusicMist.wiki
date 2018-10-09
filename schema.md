@@ -133,11 +133,11 @@ has_many :songs,
 * index on `song_id`
 
 ```ruby
-has_many :artists,
+belogns_to :artist,
   foreign_key:  :artist_id,
   class_name: "Artist" 
 
-has_many :songs,
+belogns_to :song,
   foreign_key: :song_id,
   class_name: "Song"
 ```
@@ -154,3 +154,21 @@ has_many :songs,
 | `body`         | text      | not null                       |
 | `created_at`   | datetime  | not null                       |
 | `updated_at`   | datetime  | not null                       |
+
+* index on `song_id`
+* index on `commentor_id`
+* index on `parent_id`
+
+```ruby
+belogns_to :song,
+  foreign_key:  :song_id,
+  class_name: "Song" 
+
+belogns_to :comment,
+  foreign_key: :parent_id,
+  class_name: "Comment"
+
+has_many :comments,
+  foreign_key: :parent_id,
+  class_name: "Comment"
+```
