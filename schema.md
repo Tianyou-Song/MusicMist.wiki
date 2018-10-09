@@ -85,13 +85,13 @@ belogns_to :songs,
 
 ## artists 
 
-| column name  | data type | details               |
-|--------------|-----------|-----------------------|
-| `id`         | integer   | not null, primary key |
-| `first_name` | string    | not null, indexed     |
-| `last_name`  | string    | not null, indexed     |
-| `created_at` | datetime  | not null              |
-| `updated_at` | datetime  | not null              |
+| column name  | data type | details                        |
+|--------------|-----------|--------------------------------|
+| `id`         | integer   | not null, primary key          |
+| `name`       | string    | not null, indexed              |
+| `creator_id` | integer   | not null, indexed, foreign key |
+| `created_at` | datetime  | not null                       |
+| `updated_at` | datetime  | not null                       |
 
 
 ## contributions 
