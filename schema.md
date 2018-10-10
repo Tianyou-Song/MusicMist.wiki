@@ -17,7 +17,7 @@
 * index on `session_token, unique: true`
 
 ```ruby
-has_many :songs,
+has_many :uploaded_songs,
   foreign_key:  :uploader_id,
   class_name: "Song" 
 
